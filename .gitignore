@@ -93,3 +93,10 @@ input/
 *.ez
 /build
 erl_crash.dump
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
