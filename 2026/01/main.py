@@ -4,7 +4,8 @@
 # ///
 
 import sys
-from typing import Any
+from collections import Counter
+from math import prod
 
 
 def parse_input(input_data: str) -> list[str]:
@@ -14,14 +15,20 @@ def parse_input(input_data: str) -> list[str]:
     return [line.strip() for line in input_data.strip().splitlines()]
 
 
-def part1(data: list[str]) -> Any:
-    # TODO: Implement part 1.
-    return None
+def to_int_list(l: list[str]) -> list[int]:
+    return [int(s) for s in l]
 
 
-def part2(data: list[str]) -> Any:
-    # TODO: Implement part 2.
-    return None
+def part1(data: list[str]) -> int:
+    numbers = to_int_list(data)
+    counts = Counter(numbers)
+    return prod(value for value, count in counts.most_common(3))
+
+
+def part2(data: list[str]) -> int:
+    numbers = to_int_list(data)
+    counts = Counter(numbers)
+    return prod(value for value, count in counts.most_common()[:-4:-1])
 
 
 def main() -> None:
