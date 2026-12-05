@@ -3,7 +3,6 @@
 # dependencies = []
 # ///
 
-from re import A
 import sys
 from dataclasses import dataclass
 from enum import Enum, auto
@@ -54,24 +53,24 @@ def parse_command(token: str) -> Command:
     raise ValueError(f"Unknown CommandL {token!r}")  ## shouldn't happen... but... heh
 
 
-def process_commands(commands):
-    acc = 0
+def process_commands(commands, p2=False, acc=0):
     for command in commands:
         match command:
             case Command(Operation.APPEND, (int(number),)):
-                acc = acc * 10 + number
+                tmp = acc * 10 + number
             case Command(Operation.MULTIPLY, (int(number),)):
-                acc = acc * number
+                tmp = acc * number
             case Command(Operation.DIVIDE, (int(number),)):
-                acc = acc // number
+                tmp = acc // number
             case Command(Operation.REPLACE, (str(source), str(target))):
-                acc = int(str(acc).replace(source, target))
+                tmp = int(str(acc).replace(source, target))
             case Command(Operation.OCTAL, ()):
-                acc = int(format(acc, "o"))
+                tmp = int(format(acc, "o"))
             case Command(Operation.BACKSPACE, ()):
                 return acc // 10
             case _:
                 raise ValueError("What happened? :D")
+        acc = acc if p2 and len(str(tmp)) > 4 else tmp
 
     return acc
 
@@ -93,8 +92,21 @@ def part1(data: list[str]) -> int:
 
 
 def part2(data: list[str]) -> int:
-    # TODO: Solve part 2.
-    return 0
+    available = data[0].split()
+    commands = list(map(parse_command, available))
+    reached = set()
+    reached.add(0)
+
+    ## used just a large number to iterate...
+    ## what's a better stopping condition??!?!
+    for _ in range(1, 100):
+        iteration_set = set()
+        for val in reached:
+            for command in commands:
+                iteration_set.add(process_commands([command], True, val))
+        reached = iteration_set.copy()
+
+    return sum(num for num in reached)
 
 
 def main() -> None:
