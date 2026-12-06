@@ -58,8 +58,48 @@ def part1(data: list[str]) -> int:
     return min(largest_distances, key=lambda node: largest_distances[node])
 
 
-def part2(data: list[str]) -> int:
-    return 0
+def part2(data: list[str]):
+    graph = build_graph(data)
+    distance_graph = {}
+    target = 2026
+
+    for start in graph:
+        distance_graph[start] = bfs_graph(graph, start)
+
+    p1 = (47, 30)
+    p2 = (29, 59)
+    p3 = (56, 35)
+
+    ## having run print lines on distances between points and 2026 and 1,2,3 between them
+    ## I know at least by hand that 2026 seems to be above p1 and below p2
+    ## how far right or left is more or less unknown to me.. still without
+    ## complicating much just iterate over large values and check for solutions
+    p1_to_target = distance_graph[1][target]
+    p2_to_target = distance_graph[2][target]
+    p3_to_target = distance_graph[3][target]
+
+    solutions = []  ## hoping the input is built for just 1... but just in case
+
+    ## on y I actually know the boundary... but keeping numbers round heh
+    for y in range(1, 100):
+        for x in range(1, 100):  ## 100 cuz why not... :D
+            possible_p1_dist = abs(y - p1[0]) + abs(x - p1[1])
+            possible_p2_dist = abs(y - p2[0]) + abs(x - p2[1])
+            possible_p3_dist = abs(y - p3[0]) + abs(x - p3[1])
+
+            if (
+                possible_p1_dist == p1_to_target
+                and possible_p2_dist == p2_to_target
+                and possible_p3_dist == p3_to_target
+            ):
+                solutions.append((y, x))
+
+    ### this does not work in general as it may have multiple solutions
+    ### was too much into deep in  this solution to go back... probably better to just build
+    ### partial graph and rotate until match the provided coordinates...
+    ### may try to build that later...
+
+    return solutions
 
 
 def main() -> None:
